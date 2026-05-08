@@ -1,0 +1,38 @@
+<script>
+    function startArsoFlood() {
+        // إنشاء حاوية للنصوص فوق كل شيء
+        const floodContainer = document.createElement('div');
+        floodContainer.style.position = 'fixed';
+        floodContainer.style.top = '0';
+        floodContainer.style.left = '0';
+        floodContainer.style.width = '100vw';
+        floodContainer.style.height = '100vh';
+        floodContainer.style.zIndex = '9999';
+        floodContainer.style.overflow = 'hidden';
+        floodContainer.style.backgroundColor = 'rgba(0,0,0,0.1)';
+        floodContainer.style.pointerEvents = 'none'; // لكي لا يمنع الضغط على الأزرار خلفه
+        document.body.appendChild(floodContainer);
+
+        // وظيفة لإضافة كلمة "ارصو" في مكان عشوائي
+        setInterval(() => {
+            const span = document.createElement('span');
+            span.innerText = ' ارصو ';
+            span.style.position = 'absolute';
+            span.style.color = '#00ff00'; // لون أخضر مثل كود الماتريكس
+            span.style.fontWeight = 'bold';
+            span.style.fontSize = Math.random() * (40 - 10) + 10 + 'px';
+            span.style.left = Math.random() * 100 + 'vw';
+            span.style.top = Math.random() * 100 + 'vh';
+            span.style.opacity = Math.random();
+            span.style.transform = `rotate(${Math.random() * 360}deg)`;
+            
+            floodContainer.appendChild(span);
+
+            // حذف الكلمة بعد ثانية لتقليل الضغط على المتصفح والسماح بكلمات جديدة
+            setTimeout(() => span.remove(), 2000);
+        }, 50); // يضيف كلمة كل 50 ملي ثانية (سريع جداً)
+    }
+
+    // استدعاء الوظيفة عند الضغط على زر "تحسين الجودة"
+    // أضف startArsoFlood() داخل وظيفة startHack() التي استخدمناها سابقاً
+</script>
